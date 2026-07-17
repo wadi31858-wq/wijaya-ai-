@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: transparent;
+            color: #ffffff;
+        }
+
+        canvas#animationCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-pill-active {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .card-gradient {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .card-gradient:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+        }
+
+        .testimonial-gradient {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-title {
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            70% { box-shadow: 0 0 20px 10px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .text-gradient-animated {
+            background: linear-gradient(270deg, #60a5fa, #a78bfa, #38bdf8, #60a5fa);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        .glow-border {
+            position: relative;
+        }
+        .glow-border::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: linear-gradient(45deg, 
+                rgba(15, 23, 42, 0.9),
+                rgba(30, 58, 138, 0.7),
+                rgba(15, 23, 42, 0.9),
+                rgba(67, 56, 202, 0.5),
+                rgba(15, 23, 42, 0.9)
+            );
+            background-size: 400%;
+            z-index: -1;
+            animation: gradientShift 5s linear infinite;
+            filter: blur(6px);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .glow-border:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes floatCloud {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+            50% { transform: translate(25px, -15px) scale(1.1); opacity: 0.5; }
+            100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+        }
+        .animate-cloud-1 {
+            animation: floatCloud 10s ease-in-out infinite;
+        }
+        .animate-cloud-2 {
+            animation: floatCloud 14s ease-in-out infinite reverse;
+        }
+        .animate-cloud-3 {
+            animation: floatCloud 12s ease-in-out infinite 2s;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+    <canvas id="animationCanvas"></canvas>
+    <!-- BEGIN: MainHeader -->
+    <header
+        class="w-full px-6 py-6 flex items-center justify-between sticky top-0 z-50 bg-black/60 backdrop-blur-xl border-b border-white/5">
+        <!-- Logo -->
+        <div class="flex-shrink-0" data-purpose="logo-container">
+            <a class="text-xl font-bold tracking-[0.2em] text-white" href="#">WIJAYA AI</a>
+        </div>
+        <!-- Navigation Menu -->
+        <nav class="hidden md:flex items-center px-1.5 py-1.5 rounded-full glass-nav" data-purpose="main-navigation">
+            <ul class="flex items-center space-x-1">
+                <li><a class="px-5 py-2 rounded-full text-sm font-medium nav-pill-active transition-all"
+                        href="#section-1">Home</a></li>
+                <li><a class="px-5 py-2 rounded-full text-sm font-medium text-gray-400 hover:text-white transition-all"
+                        href="#section-2">about us</a></li>
+                <li><a class="px-5 py-2 rounded-full text-sm font-medium text-gray-400 hover:text-white transition-all"
+                        href="#section-3">Solutions</a></li>
+                <li><a class="px-5 py-2 rounded-full text-sm font-medium text-gray-400 hover:text-white transition-all"
+                        href="#section-4">Projects</a></li>
+                <li><a class="px-5 py-2 rounded-full text-sm font-medium text-gray-400 hover:text-white transition-all"
+                        href="#section-7">Contact</a></li>
+            </ul>
+        </nav>
+        <!-- Action Button -->
+        <div class="flex-shrink-0">
+            <button
+                class="px-6 py-2 rounded-full border border-white/10 text-sm font-medium hover:bg-white hover:text-black transition-all duration-300"
+                data-purpose="menu-toggle">
+                Open menu
+            </button>
+        </div>
+    </header>
+    <!-- END: MainHeader -->
+    <main>
+        <!-- BEGIN: HeroSection -->
+        <section id="section-1"
+            class="relative flex flex-col items-center justify-center px-6 py-24 md:py-32 lg:py-48 text-center min-h-[70vh]">
+            <div class="max-w-4xl mx-auto z-10 -mt-16 md:-mt-24 lg:-mt-32">
+                <h1 class="hero-title text-5xl md:text-7xl lg:text-8xl font-bold mb-8 animate-float" data-purpose="hero-heading">
+                    Selamat datang <br class="hidden md:block" /> <span class="text-gradient-animated">Smart Shirt Detection</span>
+                </h1>
+                <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed"
+                    data-purpose="hero-subtext">
+                   Teknologi AI yang mampu mengenali jenis, dan detail kemeja secara akurat dalam hitungan detik.
+                </p>
+                <div class="flex justify-center" data-purpose="hero-cta">
+                    <a class="group flex items-center bg-white text-black pl-8 pr-2 py-2 rounded-full font-semibold transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_35px_rgba(255,255,255,0.7)]"
+                        href="#ai-camera-section">
+                        <span>Coba AI Vision</span>
+                        <div
+                            class="ml-4 w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white group-hover:bg-blue-700 transition-colors">
+                            <!-- SVG Arrow Icon -->
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5"
+                                viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round">
+                                </path>
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- END: HeroSection -->
+        <!-- BEGIN: AboutSection -->
+        <section id="section-2" class="w-full px-6 md:px-10 py-12 bg-transparent relative" data-purpose="about-section">
+            <!-- Animated Clouds Background Elements -->
+            <div class="absolute top-0 left-[10%] text-blue-500/20 animate-cloud-1 pointer-events-none -z-10">
+                <svg width="150" height="100" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.5 19c2.485 0 4.5-2.015 4.5-4.5 0-2.485-2.015-4.5-4.5-4.5-.327 0-.645.035-.95.101C16.143 7.828 14.242 6 11.95 6 9.408 6 7.28 7.957 7.02 10.457A5.485 5.485 0 002.5 15.5c0 3.038 2.462 5.5 5.5 5.5h9.5z"/>
+                </svg>
+            </div>
+            <div class="absolute bottom-10 right-[10%] text-purple-500/20 animate-cloud-2 pointer-events-none -z-10">
+                <svg width="200" height="150" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.5 19c2.485 0 4.5-2.015 4.5-4.5 0-2.485-2.015-4.5-4.5-4.5-.327 0-.645.035-.95.101C16.143 7.828 14.242 6 11.95 6 9.408 6 7.28 7.957 7.02 10.457A5.485 5.485 0 002.5 15.5c0 3.038 2.462 5.5 5.5 5.5h9.5z"/>
+                </svg>
+            </div>
+            <div class="absolute top-1/2 left-[50%] transform -translate-x-1/2 -translate-y-1/2 text-blue-500/10 animate-cloud-3 pointer-events-none -z-10">
+                <svg width="250" height="200" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.5 19c2.485 0 4.5-2.015 4.5-4.5 0-2.485-2.015-4.5-4.5-4.5-.327 0-.645.035-.95.101C16.143 7.828 14.242 6 11.95 6 9.408 6 7.28 7.957 7.02 10.457A5.485 5.485 0 002.5 15.5c0 3.038 2.462 5.5 5.5 5.5h9.5z"/>
+                </svg>
+            </div>
+
+            <div class="max-w-5xl mx-auto text-center card-gradient glow-border p-10 md:p-14 rounded-[40px] shadow-[0_0_40px_rgba(59,130,246,0.15)] relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 via-purple-500 to-blue-600 opacity-70"></div>
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400">
+                    Tentang Website Kami
+                </h2>
+                <p class="text-gray-300 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-4xl mx-auto">
+                    Selamat datang di <strong class="text-white font-bold">WIJAYA AI</strong>—pelopor solusi cerdas dalam pengenalan visual fashion. Kami hadir untuk merevolusi cara Anda mengenali dan mengklasifikasikan berbagai model kemeja. Ditenagai oleh teknologi <span class="text-purple-400">kecerdasan buatan mutakhir</span>, sistem kami menyajikan identifikasi yang instan, presisi, dan sangat praktis, memberdayakan setiap langkah eksplorasi gaya Anda.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-semibold text-blue-400 uppercase tracking-wider">
+                    <span class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> Inovatif
+                    </span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
+                    <span class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg> Eksploratif
+                    </span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
+                    <span class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg> Terpercaya
+                    </span>
+                </div>
+            </div>
+        </section>
+        <!-- END: AboutSection -->
+        <!-- BEGIN: IntroFeatureCards -->
+        <section class="w-full px-6 md:px-10 py-24 bg-transparent" data-purpose="features-grid">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Left Card: Authentic Paris Experiences -->
+                <div class="card-gradient glow-border p-10 rounded-[32px] flex flex-col relative overflow-hidden group"
+                    data-purpose="feature-card-left">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-50 transition-opacity duration-300"
+                        style="background-image: url('images/kemeja-koko.jpg');"></div>
+                    <div class="relative z-10 flex flex-col h-full">
+                        <h3 class="text-2xl font-bold mb-4">Kemeja koko islami</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-auto">
+                           Kemeja Koko Islami adalah kemeja koko dengan desain modern yang memiliki ciri khas kerah tegak (kerah shanghai), kancing di bagian depan, serta potongan yang nyaman digunakan untuk kegiatan ibadah maupun acara formal dan kasual.
+                        </p>
+                    </div>
+                </div>
+                <!-- Empty Middle Space -->
+                <div class="hidden lg:flex items-center justify-center">
+                    <div class="w-px h-32 bg-gradient-to-b from-transparent via-white/10 to-transparent"></div>
+                </div>
+                <!-- Right Card: Stress-Free Every Step -->
+                <div class="card-gradient glow-border p-10 rounded-[32px] flex flex-col relative overflow-hidden group"
+                    data-purpose="feature-card-right">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-50 transition-opacity duration-300"
+                        style="background-image: url('images/kemeja-krah.jpg');"></div>
+                    <div class="relative z-10 flex flex-col h-full">
+                        <h3 class="text-2xl font-bold mb-4">kemeja krah</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-auto">
+                           Kemeja krah adalah jenis kemeja yang dilengkapi dengan kerah pada bagian leher, sehingga memberikan kesan rapi dan cocok digunakan untuk acara formal maupun kasual.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: IntroFeatureCards -->
+        <!-- BEGIN: ServiceGrid -->
+        <section id="section-3" class="w-full px-6 md:px-10 py-24 bg-transparent" data-purpose="staggered-cards-section">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="card-gradient glow-border rounded-[32px] flex flex-col min-h-[460px] group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-25 group-hover:opacity-45 transition-opacity duration-500" style="background-image: url('images/card-ai-tech.png');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20"></div>
+                    <div class="relative z-10 p-8 flex flex-col h-full">
+                        <div class="mb-4"><span class="px-4 py-1 rounded-full border border-blue-500/30 text-[10px] uppercase tracking-widest font-bold text-blue-400 bg-blue-500/10">AI</span></div>
+                        <div class="mt-auto">
+                            <h3 class="text-2xl font-bold mb-3 leading-tight">Smart AI Technology</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Memberikan pengalaman yang lebih pintar dan praktis dalam setiap penggunaan.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="card-gradient glow-border rounded-[32px] flex flex-col min-h-[460px] group lg:mt-12 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-25 group-hover:opacity-45 transition-opacity duration-500" style="background-image: url('images/card-ui.png');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20"></div>
+                    <div class="relative z-10 p-8 flex flex-col h-full">
+                        <div class="mb-4"><span class="px-4 py-1 rounded-full border border-purple-500/30 text-[10px] uppercase tracking-widest font-bold text-purple-400 bg-purple-500/10">UI/UX</span></div>
+                        <div class="mt-auto">
+                            <h3 class="text-2xl font-bold mb-3 leading-tight">User Friendly Interface</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Tampilan yang sederhana dan mudah digunakan oleh semua pengguna.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="card-gradient glow-border rounded-[32px] flex flex-col min-h-[460px] group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-25 group-hover:opacity-45 transition-opacity duration-500" style="background-image: url('images/card-realtime.png');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20"></div>
+                    <div class="relative z-10 p-8 flex flex-col h-full">
+                        <div class="mb-4"><span class="px-4 py-1 rounded-full border border-cyan-500/30 text-[10px] uppercase tracking-widest font-bold text-cyan-400 bg-cyan-500/10">Real-time</span></div>
+                        <div class="mt-auto">
+                            <h3 class="text-2xl font-bold mb-3 leading-tight">Real-time Processing</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Menghadirkan informasi secara real-time agar pengalaman pengguna lebih cepat dan efisien.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="card-gradient glow-border rounded-[32px] flex flex-col min-h-[460px] group lg:mt-12 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-25 group-hover:opacity-45 transition-opacity duration-500" style="background-image: url('images/card-accurate.png');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20"></div>
+                    <div class="relative z-10 p-8 flex flex-col h-full">
+                        <div class="mb-4"><span class="px-4 py-1 rounded-full border border-green-500/30 text-[10px] uppercase tracking-widest font-bold text-green-400 bg-green-500/10">Accurate</span></div>
+                        <div class="mt-auto">
+                            <h3 class="text-2xl font-bold mb-3 leading-tight">Accurate Results</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Menyajikan hasil yang akurat dan terpercaya untuk mendukung keputusan yang lebih baik.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: ServiceGrid -->
+
+        <!-- BEGIN: AdditionalFeaturesGrid (Swapped to be after TestimonialSection) -->
+        <section id="section-4" class="w-full px-6 md:px-10 py-24 bg-transparent" data-purpose="additional-features-grid">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Left Column: Two stacked cards -->
+                <div class="flex flex-col gap-8">
+                    <div class="card-gradient p-10 rounded-[32px] flex flex-col">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-8 text-black shadow-lg">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.989-2.386l-.548-.547z" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">1. Mengapa harus menggunakan website ini?</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-auto">
+                           Karena website ini dapat mengenali jenis kemeja dengan cepat dan mudah menggunakan AI.
+                        </p>
+                    </div>
+                    <div class="card-gradient p-10 rounded-[32px] flex flex-col">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-8 text-black shadow-lg">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.989-2.386l-.548-.547z" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">2. Apakah website ini mudah digunakan?</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-auto">
+                           Ya. Cukup unggah foto kemeja, lalu AI akan langsung menganalisisnya.
+                        </p>
+                    </div>
+                </div>
+                <!-- Middle Column: Empty space -->
+                <div class="hidden lg:flex items-center justify-center">
+                    <div class="w-px h-32 bg-gradient-to-b from-transparent via-white/10 to-transparent"></div>
+                </div>
+                <!-- Right Column: Two stacked cards -->
+                <div class="flex flex-col gap-8">
+                    <div class="card-gradient p-10 rounded-[32px] flex flex-col">
+                        <div
+                            class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-8 text-black shadow-lg">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.989-2.386l-.548-.547z"
+                                    stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">3. Apakah hasilnya cepat?</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-auto">
+                            Dalam hitungan detik, kamu akan mendapatkan hasil yang cepat, akurat, dan real-time.
+                        </p>
+                    </div>
+                    <div class="card-gradient p-10 rounded-[32px] flex flex-col">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-8 text-black shadow-lg">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.989-2.386l-.548-.547z" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">4. Siapa yang bisa menggunakan website ini?</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-auto">
+                           Siapa saja yang ingin mengetahui jenis kemeja dengan mudah dan praktis.
+                        </p>
+                </div>
+            </div>
+        </section>
+        <!-- END: AdditionalFeaturesGrid -->
+
+        <!-- BEGIN: HowToUseSection -->
+        <section class="w-full px-6 md:px-10 py-24 bg-transparent" data-purpose="how-to-use-section">
+            <div class="max-w-3xl mx-auto">
+                <!-- Header -->
+                <div class="text-center mb-16">
+                    <span class="px-4 py-1 rounded-full border border-blue-500/30 text-[10px] uppercase tracking-widest font-bold text-blue-400 bg-blue-500/10 mb-4 inline-block">Cara Penggunaan</span>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">Mudah dalam <span class="text-gradient-animated">3 Langkah</span></h2>
+                    <p class="text-gray-400">Cukup ikuti langkah sederhana ini dan biarkan AI bekerja.</p>
+                </div>
+
+                <!-- Steps -->
+                <div class="relative flex flex-col gap-0">
+                    <!-- Vertical Line -->
+                    <div class="absolute left-[27px] top-10 bottom-10 w-px bg-gradient-to-b from-blue-500/80 via-purple-500/50 to-green-500/30 hidden md:block"></div>
+
+                    <!-- Step 1 -->
+                    <div class="flex items-start gap-8 group mb-10">
+                        <div class="flex-shrink-0 w-14 h-14 rounded-full bg-blue-600/20 border-2 border-blue-500 flex items-center justify-center text-blue-400 font-black text-xl shadow-[0_0_20px_rgba(59,130,246,0.4)] group-hover:shadow-[0_0_35px_rgba(59,130,246,0.7)] transition-all duration-500 z-10">
+                            1
+                        </div>
+                        <div class="card-gradient glow-border flex-1 p-7 rounded-[24px]">
+                            <h3 class="text-xl font-bold text-white mb-2">📸 Ambil atau Unggah Foto Kemeja</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Gunakan kamera langsung atau upload foto kemeja dari galeri perangkat kamu.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex items-start gap-8 group mb-10">
+                        <div class="flex-shrink-0 w-14 h-14 rounded-full bg-purple-600/20 border-2 border-purple-500 flex items-center justify-center text-purple-400 font-black text-xl shadow-[0_0_20px_rgba(139,92,246,0.4)] group-hover:shadow-[0_0_35px_rgba(139,92,246,0.7)] transition-all duration-500 z-10">
+                            2
+                        </div>
+                        <div class="card-gradient glow-border flex-1 p-7 rounded-[24px]">
+                            <h3 class="text-xl font-bold text-white mb-2">🤖 AI Menganalisis Secara Otomatis</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Model AI kami memproses gambar dan mengidentifikasi jenis kemeja dengan akurasi tinggi dalam hitungan detik.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex items-start gap-8 group">
+                        <div class="flex-shrink-0 w-14 h-14 rounded-full bg-green-600/20 border-2 border-green-500 flex items-center justify-center text-green-400 font-black text-xl shadow-[0_0_20px_rgba(34,197,94,0.4)] group-hover:shadow-[0_0_35px_rgba(34,197,94,0.7)] transition-all duration-500 z-10">
+                            3
+                        </div>
+                        <div class="card-gradient glow-border flex-1 p-7 rounded-[24px]">
+                            <h3 class="text-xl font-bold text-white mb-2">✅ Lihat Hasil & Persentase Akurasi</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Hasil deteksi ditampilkan secara real-time dengan persentase kepercayaan untuk setiap kategori kemeja.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: HowToUseSection -->
+
+        <!-- BEGIN: TeachableMachineSection -->
+        <section id="ai-camera-section" class="w-full px-6 md:px-10 py-24 bg-transparent border-t border-white/5"
+            data-purpose="ai-camera-section">
+            <div class="max-w-4xl mx-auto flex flex-col items-center">
+                <div class="text-center mb-12">
+                    <span
+                        class="px-4 py-1 rounded-full border border-white/10 text-[10px] uppercase tracking-widest font-bold text-blue-400 bg-blue-500/10 mb-4 inline-block">AI
+                        Vision</span>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6">Experience our AI Camera</h2>
+                    <p class="text-gray-400 text-lg max-w-2xl mx-auto">Try our image classification model directly in
+                        your browser. Just click start and allow camera access.</p>
+                </div>
+
+                <div
+                    class="card-gradient glow-border p-8 rounded-[32px] w-full max-w-xl flex flex-col items-center relative overflow-hidden shadow-[0_0_50px_rgba(59,130,246,0.15)]">
+                    <div id="webcam-container"
+                        class="w-[200px] h-[200px] bg-white/5 rounded-2xl border border-white/10 mb-8 overflow-hidden flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white/20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+
+                    <div class="flex gap-4 mb-6">
+                        <button id="btn-start-camera" type="button" onclick="init()"
+                            class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 rounded-full font-bold transition-all shadow-lg shadow-blue-500/20">Start
+                            Camera</button>
+                        <button id="btn-stop-camera" type="button" onclick="stopCamera()"
+                            class="bg-red-600 hover:bg-red-500 text-white px-8 py-3 rounded-full font-bold transition-all shadow-lg shadow-red-500/20 hidden">Stop
+                            Camera</button>
+                    </div>
+
+                    <div class="w-full mb-8">
+                        <label class="block text-sm font-medium text-gray-400 mb-2 text-center">Atau unggah
+                            gambar:</label>
+                        <input type="file" id="image-upload" accept="image/*" onchange="handleImageUpload(event)"
+                            class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-500/10 file:text-blue-400 hover:file:bg-blue-500/20 transition-all cursor-pointer" />
+                    </div>
+
+                    <div id="label-container" class="w-full space-y-3"></div>
+                </div>
+            </div>
+        </section>
+        <!-- END: TeachableMachineSection -->
+    </main>
+
+        <!-- BEGIN: ContactSection -->
+        <section id="section-7" class="w-full px-6 md:px-10 py-24 bg-transparent border-t border-white/5" data-purpose="contact-section">
+            <div class="max-w-4xl mx-auto flex flex-col items-center">
+                <div class="text-center mb-12">
+                    <span class="px-4 py-1 rounded-full border border-purple-500/30 text-[10px] uppercase tracking-widest font-bold text-purple-400 bg-purple-500/10 mb-4 inline-block">Hubungi Kami</span>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">Kontak <span class="text-gradient-animated">Pembuat</span></h2>
+                    <p class="text-gray-400 text-lg">Punya pertanyaan atau masukan? Jangan ragu untuk menghubungi pengembang.</p>
+                </div>
+
+                <div class="w-full card-gradient glow-border p-10 md:p-14 rounded-[40px] flex flex-col md:flex-row items-center justify-between gap-10">
+                    <!-- Profile Area -->
+                    <div class="flex items-center gap-6">
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-blue-600 to-purple-600 p-1 flex items-center justify-center shadow-[0_0_30px_rgba(139,92,246,0.3)]">
+                            <div class="w-full h-full bg-[#0a0a0a] rounded-full overflow-hidden flex items-center justify-center">
+                                <img src="WhatsApp Image 2026-07-18 at 02.09.33.jpeg" alt="Profile" class="w-full h-full object-cover" />
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-1">Wijaya AI Developer</h3>
+                            <p class="text-blue-400 font-medium">Artificial Intelligence Enthusiast</p>
+                        </div>
+                    </div>
+
+                    <!-- Social / Contact Links -->
+                    <div class="flex gap-4">
+                        <a href="#" class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all group shadow-lg">
+                            <svg class="w-6 h-6 text-gray-400 group-hover:text-blue-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all group shadow-lg">
+                            <svg class="w-6 h-6 text-gray-400 group-hover:text-purple-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: ContactSection -->
+
+    <!-- BEGIN: MainFooter -->
+    <footer class="w-full bg-black/60 backdrop-blur-md border-t border-white/5 px-6 py-4 md:py-6" data-purpose="main-footer">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Left: Logo -->
+            <div class="flex-shrink-0">
+                <a class="text-xl font-bold tracking-[0.2em] text-white" href="#">WIJAYA AI</a>
+            </div>
+            <!-- Center: Navigation -->
+            <nav class="flex flex-wrap justify-center gap-x-4 gap-y-2">
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-400 hover:bg-white hover:text-black transition-all" href="#section-2">About</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-400 hover:bg-white hover:text-black transition-all" href="#section-3">Solutions</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-400 hover:bg-white hover:text-black transition-all" href="#section-4">Projects</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-400 hover:bg-white hover:text-black transition-all" href="#section-7">Contact</a>
+            </nav>
+            <!-- Right: Action Button -->
+            <div class="flex-shrink-0">
+                <button
+                    class="px-6 py-2 rounded-full border border-white/10 text-xs font-medium hover:bg-white hover:text-black transition-all duration-300"
+                    data-purpose="footer-menu-toggle">
+                    Open menu
+                </button>
+            </div>
+        </div>
+        <!-- Bottom Copyright Info -->
+        <div
+            class="max-w-7xl mx-auto mt-4 pt-4 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-[10px] text-gray-600 gap-4 uppercase tracking-widest font-medium">
+            <p>© 2024 WIJAYA. All rights reserved.</p>
+            <div class="flex space-x-8">
+                <a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+                <a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <!-- END: MainFooter -->
+    <script>
+        const canvas = document.getElementById('animationCanvas');
+        const context = canvas.getContext('2d');
+
+        const frameCount = 300;
+
+        const currentFrame = index => (
+            `images/ezgif-frame-${index.toString().padStart(3, '0')}.jpg`
+        );
+
+        const images = [];
+        const imageObj = new Image();
+
+        function renderImage(img) {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const hRatio = canvas.width / img.width;
+            const vRatio = canvas.height / img.height;
+            const ratio = Math.max(hRatio, vRatio);
+            const centerShift_x = (canvas.width - img.width * ratio) / 2;
+            const centerShift_y = (canvas.height - img.height * ratio) / 2;
+
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(img, 0, 0, img.width, img.height,
+                centerShift_x, centerShift_y, img.width * ratio, img.height * ratio);
+        }
+
+        for (let i = 1; i <= frameCount; i++) {
+            const img = new Image();
+            img.src = currentFrame(i);
+            images.push(img);
+        }
+
+        imageObj.src = currentFrame(1);
+        imageObj.onload = () => {
+            renderImage(imageObj);
+        }
+
+        window.addEventListener('resize', () => {
+            renderImage(images[Math.round(currentFrameIndex) - 1] || imageObj);
+        });
+
+        let targetFrameIndex = 1;
+        let currentFrameIndex = 1;
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const maxScrollTop = document.documentElement.scrollHeight - window.innerHeight;
+            // Avoid division by zero if page is shorter than window
+            const scrollFraction = maxScrollTop > 0 ? (scrollTop / maxScrollTop) : 0;
+
+            targetFrameIndex = Math.min(
+                frameCount,
+                Math.max(1, Math.ceil(scrollFraction * frameCount))
+            );
+        });
+
+        function update() {
+            const diff = targetFrameIndex - currentFrameIndex;
+            currentFrameIndex += diff * 0.1;
+
+            const frameToRender = Math.round(currentFrameIndex);
+
+            if (images[frameToRender - 1] && images[frameToRender - 1].complete) {
+                renderImage(images[frameToRender - 1]);
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        update();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script type="text/javascript">
+        const URL = "https://teachablemachine.withgoogle.com/models/IC_MzN_EY/";
+
+        let model, webcam, labelContainer, maxPredictions;
+        let isPlaying = false;
+        let loopId;
+
+        async function loadModel() {
+            if (!model) {
+                const modelURL = URL + "model.json";
+                const metadataURL = URL + "metadata.json";
+                model = await tmImage.load(modelURL, metadataURL);
+                maxPredictions = model.getTotalClasses();
+            }
+        }
+
+        function setupLabels() {
+            labelContainer = document.getElementById("label-container");
+            labelContainer.innerHTML = '';
+            for (let i = 0; i < maxPredictions; i++) {
+                const row = document.createElement("div");
+                row.className = "flex items-center justify-between p-4 rounded-xl border border-white/10 transition-all";
+
+                const label = document.createElement("span");
+                label.className = "font-semibold text-white relative z-10";
+                label.innerText = "-";
+
+                const percent = document.createElement("span");
+                percent.className = "text-blue-400 font-bold bg-black/50 px-3 py-1 rounded-full text-sm relative z-10 backdrop-blur-md";
+                percent.innerText = "0%";
+
+                row.appendChild(label);
+                row.appendChild(percent);
+                labelContainer.appendChild(row);
+            }
+        }
+
+        async function init() {
+            if (isPlaying) return;
+            const btn = document.getElementById("btn-start-camera");
+            const stopBtn = document.getElementById("btn-stop-camera");
+
+            btn.innerText = "Loading Model...";
+            btn.disabled = true;
+            btn.classList.add("opacity-50", "cursor-not-allowed");
+
+            try {
+                await loadModel();
+
+                const flip = true;
+                webcam = new tmImage.Webcam(200, 200, flip);
+                await webcam.setup();
+                await webcam.play();
+                loopId = window.requestAnimationFrame(loop);
+
+                const container = document.getElementById("webcam-container");
+                container.innerHTML = '';
+                container.appendChild(webcam.canvas);
+                container.childNodes[0].classList.add("rounded-2xl", "object-cover", "w-full", "h-full");
+
+                setupLabels();
+
+                btn.style.display = 'none';
+                btn.classList.remove("opacity-50", "cursor-not-allowed");
+                stopBtn.classList.remove('hidden');
+                isPlaying = true;
+            } catch (e) {
+                console.error(e);
+                btn.innerText = "Error Loading";
+            }
+        }
+
+        function stopCamera() {
+            if (webcam) {
+                webcam.stop();
+            }
+            if (loopId) {
+                window.cancelAnimationFrame(loopId);
+            }
+            isPlaying = false;
+
+            const btn = document.getElementById("btn-start-camera");
+            btn.style.display = 'inline-block';
+            btn.innerText = 'Start Camera';
+            btn.disabled = false;
+
+            document.getElementById("btn-stop-camera").classList.add('hidden');
+            document.getElementById("webcam-container").innerHTML = '<svg class="w-12 h-12 text-white/20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>';
+        }
+
+        async function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (isPlaying) {
+                stopCamera();
+            }
+
+            const btn = document.getElementById("btn-start-camera");
+            const originalText = btn.innerText;
+            btn.innerText = "Loading Model...";
+
+            try {
+                await loadModel();
+                setupLabels();
+
+                const img = document.createElement("img");
+                img.src = window.URL.createObjectURL(file);
+                img.onload = async () => {
+                    const container = document.getElementById("webcam-container");
+                    container.innerHTML = '';
+                    img.className = "rounded-2xl object-cover w-full h-full";
+                    container.appendChild(img);
+
+                    await predict(img);
+                }
+            } catch (e) {
+                console.error(e);
+            } finally {
+                btn.innerText = "Start Camera";
+            }
+        }
+
+        async function loop() {
+            webcam.update();
+            await predict(webcam.canvas);
+            loopId = window.requestAnimationFrame(loop);
+        }
+
+        async function predict(inputElement) {
+            const prediction = await model.predict(inputElement);
+            for (let i = 0; i < maxPredictions; i++) {
+                const row = labelContainer.childNodes[i];
+                row.childNodes[0].innerText = prediction[i].className;
+                row.childNodes[1].innerText = Math.round(prediction[i].probability * 100) + "%";
+
+                const percentage = Math.round(prediction[i].probability * 100);
+                row.style.background = `linear-gradient(90deg, rgba(59, 130, 246, 0.25) ${percentage}%, rgba(255, 255, 255, 0.03) ${percentage}%)`;
+            }
+        }
+    </script>
+</body>
+
+</html>
